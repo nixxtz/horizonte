@@ -32,10 +32,9 @@ header{position:relative;isolation:isolate;height:clamp(240px,36vh,420px);backgr
 #dunas{width:100%;top:0;z-index:-1}
 article{transform:translate(-50%,-50%);text-align:center;position:absolute;top:39%;left:50%;width:100%}
 h1{font:italic 400 clamp(65px,min(12vw,15vh),155px)/1 Georgia,serif;letter-spacing:-.075em;margin:0 0 12px;padding-right:.06em}
-small,#rever,#numero{font:11px monospace;letter-spacing:.1em;text-transform:uppercase}
+small,#numero{font:11px monospace;letter-spacing:.1em;text-transform:uppercase}
 button,input,select,.action{font:inherit;color:inherit;background:transparent;padding:11px 16px;border:1px solid #bcbcb5;border-radius:7px}
 button,select,.action{cursor:pointer}
-#rever{position:absolute;top:16px;right:3%;border:none;text-transform:none}
 button:hover,.action:hover{background:#e4e3dd}
 .wrap{width:min(1040px,90%);margin:auto;padding:36px 0 70px}
 nav,.tools,.row,.links,.dialogtitle{display:flex;align-items:center;gap:12px}
@@ -43,7 +42,12 @@ nav,.dialogtitle{justify-content:space-between}
 h2{font-size:clamp(23px,3.8vw,34px);letter-spacing:-.05em;margin:0}
 .primary{background:#171715;color:white;border-color:#171715}
 .primary:hover{background:#373734}
-.tools{margin:24px 0 12px}
+.tools{margin:16px 0 12px}
+.dicas{display:flex;align-items:center;gap:12px;margin-top:12px;color:#55554f;font-size:14px}
+.dicas strong{font:12px monospace;letter-spacing:.12em;color:#222}
+#dica{flex:1}
+#outra{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 4px;border:0;white-space:nowrap}
+@media(max-width:540px){.dicas{flex-wrap:wrap;gap:4px}#dica{order:3;flex-basis:100%}#outra{margin-left:auto}}
 input{min-width:0;flex:1}
 #numero{color:#595952;margin-left:14px}
 .row{padding:24px 0;border-bottom:1px solid #cecec6;gap:20px}
@@ -68,7 +72,7 @@ label input{display:block;width:100%;margin-top:4px;font-weight:normal;font-size
 .wrap{padding-top:24px}.row{flex-wrap:wrap;gap:12px}.icon{width:44px;height:44px}.info{flex:1;min-width:70%}
 .links{width:100%;justify-content:space-between;padding-left:56px}.tools{gap:6px}
 input,select,button,.action{padding:10px;font-size:13px}select{max-width:45%}#numero{display:none}
-nav h2{font-size:21px}#rever{top:5px}small{font-size:10px}.links{font-size:13px}
+nav h2{font-size:21px}small{font-size:10px}.links{font-size:13px}
 }
 </style>
 <canvas id="tinta" hidden></canvas>
@@ -76,10 +80,10 @@ nav h2{font-size:21px}#rever{top:5px}small{font-size:10px}.links{font-size:13px}
 <header>
 <canvas id="dunas" aria-hidden="true"></canvas>
 <article><h1>Horizonte</h1><small>Catálogo de software livre</small></article>
-<button id="rever">↻ rever abertura</button>
 </header>
 <div class="wrap">
 <nav><h2>Programas</h2><button class="primary" id="sugerir">+ Sugerir programa</button></nav>
+<aside class="dicas"><strong>DICA</strong><span id="dica" aria-live="polite"></span><button id="outra" type="button">Outra dica <span aria-hidden="true">→</span></button></aside>
 <div class="tools"><input id="busca" type="search" aria-label="Buscar programas" placeholder="Buscar programas"><select id="categoria" aria-label="Categoria"><option value="">Todas as categorias</option></select><span id="numero" aria-live="polite"></span></div>
 <div id="lista"></div>
 </div>
@@ -100,6 +104,38 @@ nav h2{font-size:21px}#rever{top:5px}small{font-size:10px}.links{font-size:13px}
 <script>
 (()=>{
 const el=id=>document.getElementById(id);
+const dicas=[
+ 'Experimente buscar “tela” para encontrar um gravador ou “fotos” para encontrar um editor.',
+ 'Escolha a categoria Imagem para comparar o GIMP e o Krita.',
+ 'O botão “Download oficial” abre o site do projeto. Lá você escolhe a versão para o seu sistema.',
+ 'Quer saber como um programa funciona? Abra “Código-fonte” para explorar o projeto.',
+ 'Procure por “MIT” ou “GPL” para filtrar programas pela licença.',
+ 'Conhece um programa de código aberto? Use “Sugerir programa” e confirme o envio no GitHub.',
+ 'Antes de redistribuir um programa, consulte o arquivo de licença no repositório do projeto.',
+ 'Para voltar à lista completa, limpe a busca e selecione “Todas as categorias”.',
+ 'O OBS Studio grava a tela. O VLC reproduz o vídeo e permite adicionar legendas.',
+ 'Para sugerir um programa, tenha em mãos a licença e os links de download e do código-fonte.',
+ 'Quer criar seu primeiro jogo? O Godot permite trabalhar em 2D e 3D.',
+ 'Salve esta página com #catalogo no fim do endereço para ir direto à lista de programas.'
+];
+let fila=[];
+function mostrarDica(){
+ if(!fila.length){
+  fila=[...dicas];
+  for(let i=fila.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [fila[i],fila[j]]=[fila[j],fila[i]];
+  }
+  let anterior=el('dica').textContent;
+  try{anterior=anterior||sessionStorage.getItem('ultimaDica')}catch{}
+  if(fila[fila.length-1]===anterior)fila.unshift(fila.pop());
+ }
+ const texto=fila.pop();
+ el('dica').textContent=texto;
+ try{sessionStorage.setItem('ultimaDica',texto)}catch{}
+}
+el('outra').onclick=mostrarDica;
+mostrarDica();
 const cat=el('categoria'),busca=el('busca'),lista=el('lista');
 const icons={'Imagem':'M3 4h18v16H3z M3 17l6-6 5 5 3-4 4 4 M15 8h1','Jogos':'M8 6h8Q20 6 21 14T15 16H9Q2 22 3 14T8 6ZM7 11h4M9 9v4M16 10h.5M17 13h.5','Escritório':'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6','Vídeo':'M3 4h18v16H3zM10 9l5 3-5 3z'};
 for(const c of [...new Set(programas.map(p=>p[1]))].sort())cat.add(new Option(c,c));
@@ -402,7 +438,6 @@ function reveal(t){
  const q=ease((t-.24)/.57);
  $('article').style.opacity=q;
  $('article').style.transform='translate(-50%,-50%) translateY('+(1-q)*22+'px)';
- $('#rever').style.opacity=ease((t-.59)/.41)
 }
 let done=null, pending=false;
 function resetText(){
@@ -463,11 +498,6 @@ function loop(now){
  }
  requestAnimationFrame(loop)
 }
-$('#rever')?.addEventListener('click',()=>{
- page.scrollTop=0;page.inert=true;page.hidden=true;loader.hidden=false;
- manual=false;pending=false;done=null;start=performance.now();last=-100;
- resetText();document.title='Carregando';loop(start)
-});
 start=performance.now();
 if(location.hash==='#catalogo'){
  loader.hidden=true;page.hidden=false;page.inert=false;document.title='Horizonte'
