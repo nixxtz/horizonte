@@ -37,7 +37,7 @@ button,input,select,.action{font:inherit;color:inherit;background:transparent;pa
 button,select,.action{cursor:pointer}
 button:hover,.action:hover{background:#e4e3dd}
 .wrap{width:min(1040px,90%);margin:auto;padding:36px 0 70px}
-nav,.tools,.row,.links,.dialogtitle{display:flex;align-items:center;gap:12px}
+nav,.tools,.links,.dialogtitle{display:flex;align-items:center;gap:12px}
 nav,.dialogtitle{justify-content:space-between}
 h2{font-size:clamp(23px,3.8vw,34px);letter-spacing:-.05em;margin:0}
 .primary{background:#171715;color:white;border-color:#171715}
@@ -50,13 +50,8 @@ h2{font-size:clamp(23px,3.8vw,34px);letter-spacing:-.05em;margin:0}
 @media(max-width:540px){.dicas{flex-wrap:wrap;gap:4px}#dica{order:3;flex-basis:100%}#outra{margin-left:auto}}
 input{min-width:0;flex:1}
 #numero{color:#595952;margin-left:14px}
-.row{padding:24px 0;border-bottom:1px solid #cecec6;gap:20px}
-.icon{display:grid;place-items:center;flex:none;background:#e9e8e0;width:58px;height:58px;border-radius:14px}
-.icon svg{width:29px;height:29px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
 h3{margin:0;font-size:20px;letter-spacing:-.04em}
 p{margin:4px 0;color:#52524e}
-.meta{font:12px monospace;color:#64645e}
-.links{margin-left:auto;gap:23px;white-space:nowrap;font-size:14px}
 a{color:inherit;text-underline-offset:4px}
 .action{text-decoration:none}
 dialog{width:min(480px,94vw);border:none;padding:26px;border-radius:16px}
@@ -69,11 +64,42 @@ label input{display:block;width:100%;margin-top:4px;font-weight:normal;font-size
 #fechar{border:none;font-size:22px;padding:2px 10px}
 #aviso{font-size:13px;margin:0}
 @media(max-width:730px){
-.wrap{padding-top:24px}.row{flex-wrap:wrap;gap:12px}.icon{width:44px;height:44px}.info{flex:1;min-width:70%}
-.links{width:100%;justify-content:space-between;padding-left:56px}.tools{gap:6px}
+.wrap{padding-top:24px}.tools{gap:6px}
 input,select,button,.action{padding:10px;font-size:13px}select{max-width:45%}#numero{display:none}
-nav h2{font-size:21px}small{font-size:10px}.links{font-size:13px}
+nav h2{font-size:21px}small{font-size:10px}
 }
+</style>
+<style>#lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:22px;margin-top:20px}
+.row{display:flex;flex-direction:column;align-items:stretch;background:#fffef9;border:1px solid #deddd6;border-radius:16px;overflow:hidden;padding:0;gap:0}
+.preview{border:0;border-radius:0;padding:0;overflow:hidden;background:#e9e8e0;aspect-ratio:16/9}
+.preview img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.preview:hover img{transform:scale(1.04)}
+.info{padding:18px;flex:1}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:45px;height:45px;object-fit:contain}
+.info p{margin-top:12px;font-size:14px}
+.links{padding:0 18px 18px;justify-content:space-between;gap:10px;font-size:13px}
+.links button{padding:9px 14px}
+.meta,#origem,#nota,#arquivo,#credito{color:#605e58;font-size:12px}
+#origem{margin:0}
+#ficha{width:min(580px,94vw)}
+dialog{max-height:90dvh;box-sizing:border-box}
+dialog::backdrop{backdrop-filter:blur(5px)}
+dialog select,textarea{display:block;width:100%;max-width:none;margin-top:5px;font:15px Arial}
+textarea{resize:vertical;border:1px solid #bcbcb5;border-radius:7px;padding:10px;background:transparent}
+#foto{display:block;width:100%;max-height:31vh;object-fit:contain;background:#e8e7e1;border-radius:8px;margin-top:15px}
+#credito{display:block;margin-top:4px}
+.acoes{display:flex;gap:10px;margin:12px 0}
+.acoes a{flex:1;text-align:center;font-size:14px;padding:12px 6px}
+[hidden]{display:none!important}
+.close{padding:4px 12px;border:none;font-size:22px}
+fieldset{border:1px solid #ccc;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;font-size:13px}
+fieldset label{display:flex;align-items:center;font-weight:400;gap:4px}
+fieldset input{width:auto;margin:0}
+#lista .vazio{grid-column:1/-1}
+@media(min-width:731px){#lista{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1050px){#lista{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:730px){.tools{flex-wrap:wrap}#busca{flex:0 0 100%;font-size:16px}.tools select{flex:1;max-width:100%;min-width:0;padding:10px 4px}dialog{padding:18px}.acoes{flex-wrap:wrap}.acoes a{min-width:120px}}
 </style>
 <canvas id="tinta" hidden></canvas>
 <main id="destino" hidden inert>
@@ -84,8 +110,8 @@ nav h2{font-size:21px}small{font-size:10px}.links{font-size:13px}
 <div class="wrap">
 <nav><h2>Programas</h2><button class="primary" id="sugerir">+ Sugerir programa</button></nav>
 <aside class="dicas"><strong>DICA</strong><span id="dica" aria-live="polite"></span><button id="outra" type="button">Outra dica <span aria-hidden="true">→</span></button></aside>
-<div class="tools"><input id="busca" type="search" aria-label="Buscar programas" placeholder="Buscar programas"><select id="categoria" aria-label="Categoria"><option value="">Todas as categorias</option></select><span id="numero" aria-live="polite"></span></div>
-<div id="lista"></div>
+<div class="tools"><input id="busca" type="search" aria-label="Buscar programas" placeholder="Buscar programas"><select id="categoria" aria-label="Categoria"><option value="">Todas as categorias</option></select><select id="ordem" aria-label="Ordenar programas"><option value="total">Mais baixados</option><option value="mes">Em alta · 30 dias</option><option value="vistas">Mais vistos por mim</option><option value="cliques">Meus cliques</option><option value="nome">Nome · A a Z</option></select><span id="numero" aria-live="polite"></span></div>
+<p id="origem"></p><div id="lista"></div>
 </div>
 </main>
 <dialog aria-labelledby="titulo">
@@ -93,13 +119,37 @@ nav h2{font-size:21px}small{font-size:10px}.links{font-size:13px}
 <p>Indique um projeto de código aberto. A sugestão passa por revisão antes de entrar no catálogo.</p>
 <form>
 <label>Nome do programa<input required maxlength="60" name="nome" placeholder="Ex. Inkscape"></label>
-<label>Para que serve?<input required name="resumo" maxlength="180"></label>
+<label>Categoria<select required name="grupo"><option value="">Escolha uma categoria</option><option>Imagem</option><option>Vídeo</option><option>Jogos</option><option>Escritório</option><option>Áudio</option><option>Desenvolvimento</option><option>Educação</option><option>Utilitários</option><option>Outra</option></select></label>
+<label>O que o programa faz e para quem é útil?<textarea required name="resumo" maxlength="300" rows="3"></textarea></label>
+<fieldset><legend>Sistemas compatíveis</legend>
+<label><input type="checkbox" name="so" value="Windows"> Windows</label>
+<label><input type="checkbox" name="so" value="macOS"> macOS</label>
+<label><input type="checkbox" name="so" value="Linux"> Linux</label>
+<label><input type="checkbox" name="so" value="Android"> Android</label>
+<label><input type="checkbox" name="so" value="iOS"> iOS</label>
+<label><input type="checkbox" name="so" value="Web"> Web</label>
+</fieldset>
 <label>Código-fonte<input type="url" pattern="https://.+" required name="fonte" maxlength="240" placeholder="https://"></label>
 <label>Página oficial de download<input type="url" pattern="https://.+" required name="download" maxlength="240" placeholder="https://"></label>
 <label>Licença do projeto<input required name="licenca" maxlength="90" placeholder="Ex. MIT, GPL-3.0"></label>
+<label>Link da captura de tela oficial (opcional)<input type="url" pattern="https://.+" name="foto" maxlength="240" placeholder="https://"></label>
+<label>Versão recomendada (opcional)<input name="versao" maxlength="40"></label>
 <p id="aviso"></p>
 <button class="primary" id="enviar"></button>
 </form></dialog>
+<dialog id="ficha" aria-labelledby="nomeApp">
+<div class="dialogtitle"><div class="brand"><img id="logo" alt=""><div><h2 id="nomeApp"></h2><div class="meta" id="autor"></div></div></div><button class="close" aria-label="Fechar">×</button></div>
+<img id="foto" alt="">
+<a id="credito" target="_blank" rel="noopener noreferrer"></a>
+<p id="descricao"></p>
+<p id="licenca"></p>
+<label id="sistemas">Escolha o sistema<select id="sistema"></select></label>
+<p id="arquivo"></p>
+<div class="acoes"><a id="direto" class="action primary" target="_blank" rel="noopener noreferrer">Baixar aqui ↓</a><a id="site" class="action" target="_blank" rel="noopener noreferrer">Site oficial</a></div>
+<p id="nota">O arquivo vem do distribuidor indicado. Se precisar de outra versão ou o link expirar, consulte o site oficial.</p>
+<a id="codigo" target="_blank" rel="noopener noreferrer">Ver código-fonte</a>
+</dialog>
+<script src="detalhes.js"></script>
 <script src="catalogo.js"></script>
 <script>
 (()=>{
@@ -107,7 +157,7 @@ const el=id=>document.getElementById(id);
 const dicas=[
  'Experimente buscar “tela” para encontrar um gravador ou “fotos” para encontrar um editor.',
  'Escolha a categoria Imagem para comparar o GIMP e o Krita.',
- 'O botão “Download oficial” abre o site do projeto. Lá você escolhe a versão para o seu sistema.',
+ 'Clique na imagem para ver detalhes. Em “Download”, escolha seu sistema ou visite o site oficial.',
  'Quer saber como um programa funciona? Abra “Código-fonte” para explorar o projeto.',
  'Procure por “MIT” ou “GPL” para filtrar programas pela licença.',
  'Conhece um programa de código aberto? Use “Sugerir programa” e confirme o envio no GitHub.',
@@ -137,29 +187,109 @@ function mostrarDica(){
 el('outra').onclick=mostrarDica;
 mostrarDica();
 const cat=el('categoria'),busca=el('busca'),lista=el('lista');
-const icons={'Imagem':'M3 4h18v16H3z M3 17l6-6 5 5 3-4 4 4 M15 8h1','Jogos':'M8 6h8Q20 6 21 14T15 16H9Q2 22 3 14T8 6ZM7 11h4M9 9v4M16 10h.5M17 13h.5','Escritório':'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6','Vídeo':'M3 4h18v16H3zM10 9l5 3-5 3z'};
 for(const c of [...new Set(programas.map(p=>p[1]))].sort())cat.add(new Option(c,c));
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ordem=el('ordem'),ficha=el('ficha'),so=el('sistema');
+const numero=n=>n.toLocaleString('pt-BR');
+const formatos={
+ total:'Instalações acumuladas no Flathub (Linux) até 12/12/2026.',
+ mes:'Instalações no Flathub de 13/11 a 12/12/2026.',
+ vistas:'Aberturas da ficha neste navegador. Os dados ficam somente neste dispositivo.',
+ cliques:'Cliques em “Baixar aqui” neste navegador. Não indicam instalações concluídas.',
+ nome:'Ordem alfabética.'
+};
+const local={};
+function valor(nome,tipo){
+ if(tipo==='total'||tipo==='mes')return detalhes[nome]?.[tipo]??0;
+ const key='horizonte:'+tipo+':'+nome;
+ try{return Number(localStorage.getItem(key))||local[key]||0}catch{return local[key]||0}
+}
+function contar(nome,tipo){
+ const key='horizonte:'+tipo+':'+nome;
+ local[key]=valor(nome,tipo)+1;
+ try{localStorage.setItem(key,local[key])}catch{}
+}
+function abrir([nome,grupo,desc,lic,site,fonte]){
+ const d=detalhes[nome]||{};
+ contar(nome,'vistas');
+ el('nomeApp').textContent=nome;
+ el('autor').textContent=d.autor||grupo;
+ el('foto').hidden=el('logo').hidden=el('credito').hidden=!d.id;
+ if(d.id){
+ el('foto').src='imagens/'+d.id+'-photo.png';
+ el('foto').alt='Interface do '+nome;
+ el('logo').src='imagens/'+d.id+'-icon.png';
+ el('credito').href='https://flathub.org/apps/'+d.id;
+ el('credito').textContent='Captura do projeto · '+numero(d.total)+' instalações no Flathub';
+ }
+ el('descricao').textContent=d.detalhe||desc;
+ el('licenca').textContent=grupo+' · Licença '+lic;
+ el('site').href=site;el('codigo').href=fonte;
+ const files=d.arquivos||{};
+ so.replaceChildren(new Option('Selecione o sistema',''));
+ for(const key of Object.keys(files))so.add(new Option(key,key));
+ el('sistemas').hidden=el('nota').hidden=!Object.keys(files).length;
+ so.onchange=()=>{
+ const url=files[so.value];
+ el('direto').hidden=el('sistemas').hidden;
+ el('direto').removeAttribute('href');
+ el('direto').style.opacity=url?1:.6;
+ el('arquivo').textContent='';
+ if(!url)return;
+ const host=new URL(url).hostname;
+ const ext=url.includes('.zip')?'ZIP':url.split('.').pop().toUpperCase();
+ el('arquivo').textContent=ext==='FLATPAKREF'?'Referência .flatpakref do Flathub. Requer Flatpak instalado no Linux.':'Versão '+d.versao+' · '+ext+' · '+host;
+ el('direto').href=url;
+ };
+ if(!/Android|iPhone|iPad|Mobile/.test(navigator.userAgent)){
+ if(navigator.platform.startsWith('Win'))so.value='Windows · 64 bits';
+ else if(navigator.platform.startsWith('Linux'))so.value='Linux · Flatpak';
+ }
+ so.onchange();
+ el('direto').onclick=()=>{if(!so.value){so.focus();el('arquivo').textContent='Escolha um sistema para baixar.'}else contar(nome,'cliques')};
+ ficha.showModal();ficha.scrollTop=0;
+}
+ficha.querySelector('button').onclick=()=>ficha.close();
+let selected;
+ficha.onclose=()=>{
+ const top=el('destino').scrollTop;
+ render();
+ el('destino').scrollTop=top;
+ selected?.focus({preventScroll:true});
+};
+let current;
 function render(){
  lista.replaceChildren();
- for(const [nome,grupo,desc,lic,download,fonte] of programas){
- if(cat.value&&cat.value!==grupo||!norm([nome,grupo,desc,lic].join(' ')).includes(norm(busca.value.trim())))continue;
+ const tipo=ordem.value;
+ el('origem').textContent=formatos[tipo];
+ const sorted=[...programas].sort(([a],[b])=>(tipo==='nome'?0:valor(b,tipo)-valor(a,tipo))||a.localeCompare(b,'pt-BR'));
+ for(const item of sorted){
+ const [nome,grupo,desc,lic]=item,d=detalhes[nome];
+ if(cat.value&&cat.value!==grupo||!norm([nome,grupo,desc,lic,d?.detalhe].join(' ')).includes(norm(busca.value.trim())))continue;
  const row=document.createElement('div');row.className='row';
- row.innerHTML='<div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg></div><div class="info"><h3></h3><p></p><span class="meta"></span></div><div class="links"><a>Código-fonte</a><a class="action">Download oficial</a></div>';
- row.querySelector('path').setAttribute('d',icons[grupo]||'M8 6l-6 6 6 6M16 6l6 6-6 6');
+ row.innerHTML='<button class="preview"><img loading="lazy" alt=""></button><div class="info"><div class="brand"><img alt=""><div><h3></h3><div class="meta"></div></div></div><p></p></div><div class="links"><span></span><button class="primary">Download ↓</button></div>';
+ if(d?.id){
+ row.querySelector('.preview img').src='imagens/'+d.id+'-photo.png';
+ row.querySelector('.brand img').src='imagens/'+d.id+'-icon.png';
+ }else{row.querySelector('.preview').hidden=row.querySelector('.brand img').hidden=true}
  row.querySelector('h3').textContent=nome;
  row.querySelector('p').textContent=desc;
  row.querySelector('.meta').textContent=grupo+' · '+lic;
- row.querySelectorAll('a').forEach((a,i)=>{
- const url=new URL(i?download:fonte);
- if(url.protocol==='https:'){a.href=url.href;a.target='_blank';a.rel='noopener noreferrer'}
+ const metric=tipo==='nome'?'total':tipo;
+ const caption={total:'instalações',mes:'em 30 dias',vistas:'visualizações',cliques:'cliques'};
+ const n=valor(nome,metric);
+ row.querySelector('.links span').textContent=!d&&['total','mes'].includes(metric)?'Sem dados':numero(n)+' '+(n===1?({vistas:'visualização',cliques:'clique',total:'instalação'}[metric]||caption[metric]):caption[metric]);
+ row.querySelectorAll('button').forEach((btn,i)=>{
+ btn.setAttribute('aria-label',(i?'Download de ':'Ver detalhes de ')+nome);
+ btn.onclick=()=>{current=nome;abrir(item)};
+ if(current===nome&&i)selected=btn;
  });
  lista.append(row)
  }
  el('numero').textContent=lista.children.length+' de '+programas.length;
- if(!lista.children.length)lista.textContent='Nenhum programa encontrado. Tente outro termo ou categoria.'
+ if(!lista.children.length)lista.innerHTML='<p class="vazio">Nenhum programa encontrado. Tente outro termo ou categoria.</p>'
 }
-busca.oninput=cat.onchange=render;render();
+busca.oninput=cat.onchange=ordem.onchange=render;render();
 const owner=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i)?.[1];
 const project=location.pathname.split('/')[1];
 const repo=repositorio||(owner?owner+'/'+(project&&project!=='index.html'?project:location.hostname):'');
@@ -173,7 +303,11 @@ document.querySelector('form').onsubmit=e=>{
  e.preventDefault();
  const data=new FormData(e.target);
  const title='Sugestão de programa — '+data.get('nome');
- const body=['Resumo','Código-fonte','Download oficial','Licença'].map((k,i)=>'**'+k+'** '+data.get(['resumo','fonte','download','licenca'][i])).join('\n\n');
+ const campos={grupo:'Categoria',resumo:'Resumo',so:'Sistemas',fonte:'Código-fonte',download:'Download oficial',licenca:'Licença',foto:'Imagem oficial',versao:'Versão'};
+ const body=Object.entries(campos).map(([key,label])=>{
+ const value=data.getAll(key).join(', ').trim();
+ return value?'**'+label+'** '+value:''
+ }).filter(Boolean).join('\n\n');
  if(live){
  location.assign('https://github.com/'+repo+'/issues/new?'+new URLSearchParams({title,body}))
  }else{
