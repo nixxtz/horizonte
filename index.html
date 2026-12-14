@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carregando</title>
+<title>Horizonte</title>
+<link rel="stylesheet" href="style.css">
 <style>
 body{margin:0;background:black}
 #loader{position:fixed;inset:0;overflow:hidden;background:#000;color:#bbb}
@@ -18,100 +19,25 @@ section{visibility:hidden;position:absolute;top:116%;left:50%;transform:translat
 #bar{height:100%;background:#ddd;transform-origin:left}
 @media(max-height:360px){figure{height:44vh}}
 </style>
-<div id="loader">
+<div id="loader" hidden><div id="obrigado"></div>
 <figure aria-label="Pessoa feita de dígitos brancos se levantando e caminhando sobre areia">
 <canvas width="840" height="672"></canvas>
 <canvas id="sand" width="1680" height="252"></canvas>
 <section><span id="estado" aria-live="polite" role="status">carregando</span><div class="track" role="progressbar" aria-label="Carregamento" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div></section>
 </figure></div>
-<style>
-#destino,dialog{font:15px/1.5 Arial,sans-serif;color:#171715;background:#f6f5ef}
-#destino{position:fixed;inset:0;overflow:auto}
-#destino * ,dialog *{box-sizing:border-box}
-header{position:relative;isolation:isolate;height:clamp(240px,36vh,420px);background:#f4f3ee;overflow:hidden}
-#dunas{width:100%;top:0;z-index:-1}
-article{transform:translate(-50%,-50%);text-align:center;position:absolute;top:39%;left:50%;width:100%}
-h1{font:italic 400 clamp(65px,min(12vw,15vh),155px)/1 Georgia,serif;letter-spacing:-.075em;margin:0 0 12px;padding-right:.06em}
-small,#numero{font:11px monospace;letter-spacing:.1em;text-transform:uppercase}
-button,input,select,.action{font:inherit;color:inherit;background:transparent;padding:11px 16px;border:1px solid #bcbcb5;border-radius:7px}
-button,select,.action{cursor:pointer}
-button:hover,.action:hover{background:#e4e3dd}
-.wrap{width:min(1040px,90%);margin:auto;padding:36px 0 70px}
-nav,.tools,.links,.dialogtitle{display:flex;align-items:center;gap:12px}
-nav,.dialogtitle{justify-content:space-between}
-h2{font-size:clamp(23px,3.8vw,34px);letter-spacing:-.05em;margin:0}
-.primary{background:#171715;color:white;border-color:#171715}
-.primary:hover{background:#373734}
-.tools{margin:16px 0 12px}
-.dicas{display:flex;align-items:center;gap:12px;margin-top:12px;color:#55554f;font-size:14px}
-.dicas strong{font:12px monospace;letter-spacing:.12em;color:#222}
-#dica{flex:1}
-#outra{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 4px;border:0;white-space:nowrap}
-@media(max-width:540px){.dicas{flex-wrap:wrap;gap:4px}#dica{order:3;flex-basis:100%}#outra{margin-left:auto}}
-input{min-width:0;flex:1}
-#numero{color:#595952;margin-left:14px}
-h3{margin:0;font-size:20px;letter-spacing:-.04em}
-p{margin:4px 0;color:#52524e}
-a{color:inherit;text-underline-offset:4px}
-.action{text-decoration:none}
-dialog{width:min(480px,94vw);border:none;padding:26px;border-radius:16px}
-dialog::backdrop{background:#0009}
-dialog h2{font-size:25px}
-dialog p{font-size:14px;margin:12px 0}
-form{display:grid;gap:12px}
-label{font-size:13px;font-weight:bold}
-label input{display:block;width:100%;margin-top:4px;font-weight:normal;font-size:16px}
-#fechar{border:none;font-size:22px;padding:2px 10px}
-#aviso{font-size:13px;margin:0}
-@media(max-width:730px){
-.wrap{padding-top:24px}.tools{gap:6px}
-input,select,button,.action{padding:10px;font-size:13px}select{max-width:45%}#numero{display:none}
-nav h2{font-size:21px}small{font-size:10px}
-}
-</style>
-<style>#lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:22px;margin-top:20px}
-.row{display:flex;flex-direction:column;align-items:stretch;background:#fffef9;border:1px solid #deddd6;border-radius:16px;overflow:hidden;padding:0;gap:0}
-.preview{border:0;border-radius:0;padding:0;overflow:hidden;background:#e9e8e0;aspect-ratio:16/9}
-.preview img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.preview:hover img{transform:scale(1.04)}
-.info{padding:18px;flex:1}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:45px;height:45px;object-fit:contain}
-.info p{margin-top:12px;font-size:14px}
-.links{padding:0 18px 18px;justify-content:space-between;gap:10px;font-size:13px}
-.links button{padding:9px 14px}
-.meta,#origem,#nota,#arquivo,#credito{color:#605e58;font-size:12px}
-#origem{margin:0}
-#ficha{width:min(580px,94vw)}
-dialog{max-height:90dvh;box-sizing:border-box}
-dialog::backdrop{backdrop-filter:blur(5px)}
-dialog select,textarea{display:block;width:100%;max-width:none;margin-top:5px;font:15px Arial}
-textarea{resize:vertical;border:1px solid #bcbcb5;border-radius:7px;padding:10px;background:transparent}
-#foto{display:block;width:100%;max-height:31vh;object-fit:contain;background:#e8e7e1;border-radius:8px;margin-top:15px}
-#credito{display:block;margin-top:4px}
-.acoes{display:flex;gap:10px;margin:12px 0}
-.acoes a{flex:1;text-align:center;font-size:14px;padding:12px 6px}
-[hidden]{display:none!important}
-.close{padding:4px 12px;border:none;font-size:22px}
-fieldset{border:1px solid #ccc;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;font-size:13px}
-fieldset label{display:flex;align-items:center;font-weight:400;gap:4px}
-fieldset input{width:auto;margin:0}
-#lista .vazio{grid-column:1/-1}
-@media(min-width:731px){#lista{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1050px){#lista{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:730px){.tools{flex-wrap:wrap}#busca{flex:0 0 100%;font-size:16px}.tools select{flex:1;max-width:100%;min-width:0;padding:10px 4px}dialog{padding:18px}.acoes{flex-wrap:wrap}.acoes a{min-width:120px}}
-</style>
 <canvas id="tinta" hidden></canvas>
 <main id="destino" hidden inert>
 <header>
 <canvas id="dunas" aria-hidden="true"></canvas>
-<article><h1>Horizonte</h1><small>Catálogo de software livre</small></article>
+<nav><div class="word"><svg viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M3 18a17 17 0 0134 0ZM0 21h40v3H0zm6 6h28v2H6z"/></svg>Horizonte</div>
+<button class="primary" id="sugerir"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M1 8h14M8 1v14"/></svg>Sugerir programa</button></nav>
+<article><h1>Explore <span>software livre</span></h1>
+<label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="busca" type="search" aria-label="Buscar programas" placeholder="Buscar programas ou funções"><kbd>/</kbd></label></article>
 </header>
 <div class="wrap">
-<nav><h2>Programas</h2><button class="primary" id="sugerir">+ Sugerir programa</button></nav>
+<div class="tools"><div class="filters" role="group" aria-label="Categoria"></div><span id="numero" aria-live="polite"></span><select id="ordem" aria-label="Ordenar programas"><option value="total">Mais baixados</option><option value="mes">Em alta · 30 dias</option><option value="vistas">Mais vistos por mim</option><option value="cliques">Meus cliques</option><option value="nome">Nome · A a Z</option></select></div>
+<div id="lista"></div><p id="origem"></p>
 <aside class="dicas"><strong>DICA</strong><span id="dica" aria-live="polite"></span><button id="outra" type="button">Outra dica <span aria-hidden="true">→</span></button></aside>
-<div class="tools"><input id="busca" type="search" aria-label="Buscar programas" placeholder="Buscar programas"><select id="categoria" aria-label="Categoria"><option value="">Todas as categorias</option></select><select id="ordem" aria-label="Ordenar programas"><option value="total">Mais baixados</option><option value="mes">Em alta · 30 dias</option><option value="vistas">Mais vistos por mim</option><option value="cliques">Meus cliques</option><option value="nome">Nome · A a Z</option></select><span id="numero" aria-live="polite"></span></div>
-<p id="origem"></p><div id="lista"></div>
 </div>
 </main>
 <dialog aria-labelledby="titulo">
@@ -140,14 +66,12 @@ fieldset input{width:auto;margin:0}
 <dialog id="ficha" aria-labelledby="nomeApp">
 <div class="dialogtitle"><div class="brand"><img id="logo" alt=""><div><h2 id="nomeApp"></h2><div class="meta" id="autor"></div></div></div><button class="close" aria-label="Fechar">×</button></div>
 <img id="foto" alt="">
-<a id="credito" target="_blank" rel="noopener noreferrer"></a>
 <p id="descricao"></p>
 <p id="licenca"></p>
 <label id="sistemas">Escolha o sistema<select id="sistema"></select></label>
 <p id="arquivo"></p>
 <div class="acoes"><a id="direto" class="action primary" target="_blank" rel="noopener noreferrer">Baixar aqui ↓</a><a id="site" class="action" target="_blank" rel="noopener noreferrer">Site oficial</a></div>
 <p id="nota">O arquivo vem do distribuidor indicado. Se precisar de outra versão ou o link expirar, consulte o site oficial.</p>
-<a id="codigo" target="_blank" rel="noopener noreferrer">Ver código-fonte</a>
 </dialog>
 <script src="detalhes.js"></script>
 <script src="catalogo.js"></script>
@@ -158,11 +82,11 @@ const dicas=[
  'Experimente buscar “tela” para encontrar um gravador ou “fotos” para encontrar um editor.',
  'Escolha a categoria Imagem para comparar o GIMP e o Krita.',
  'Clique na imagem para ver detalhes. Em “Download”, escolha seu sistema ou visite o site oficial.',
- 'Quer saber como um programa funciona? Abra “Código-fonte” para explorar o projeto.',
+ 'Use a tecla / para começar uma busca no catálogo.',
  'Procure por “MIT” ou “GPL” para filtrar programas pela licença.',
  'Conhece um programa de código aberto? Use “Sugerir programa” e confirme o envio no GitHub.',
  'Antes de redistribuir um programa, consulte o arquivo de licença no repositório do projeto.',
- 'Para voltar à lista completa, limpe a busca e selecione “Todas as categorias”.',
+ 'Para voltar à lista completa, limpe a busca e selecione “Todos”.',
  'O OBS Studio grava a tela. O VLC reproduz o vídeo e permite adicionar legendas.',
  'Para sugerir um programa, tenha em mãos a licença e os links de download e do código-fonte.',
  'Quer criar seu primeiro jogo? O Godot permite trabalhar em 2D e 3D.',
@@ -186,8 +110,24 @@ function mostrarDica(){
 }
 el('outra').onclick=mostrarDica;
 mostrarDica();
-const cat=el('categoria'),busca=el('busca'),lista=el('lista');
-for(const c of [...new Set(programas.map(p=>p[1]))].sort())cat.add(new Option(c,c));
+const busca=el('busca'),lista=el('lista');
+let categoria='';
+for(const nome of ['',...new Set(programas.map(p=>p[1]).sort())]){
+ const tab=document.createElement('button');
+ tab.textContent=nome||'Todos';
+ tab.setAttribute('aria-pressed',!nome);
+ tab.onclick=()=>{
+  categoria=nome;
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===tab));
+  render()
+ };
+ document.querySelector('.filters').append(tab)
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!document.querySelector('dialog[open]')&&!el('destino').inert&&e.target!==busca){
+ e.preventDefault();busca.focus()
+ }
+});
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const ordem=el('ordem'),ficha=el('ficha'),so=el('sistema');
 const numero=n=>n.toLocaleString('pt-BR');
@@ -214,17 +154,15 @@ function abrir([nome,grupo,desc,lic,site,fonte]){
  contar(nome,'vistas');
  el('nomeApp').textContent=nome;
  el('autor').textContent=d.autor||grupo;
- el('foto').hidden=el('logo').hidden=el('credito').hidden=!d.id;
+ el('foto').hidden=el('logo').hidden=!d.id;
  if(d.id){
  el('foto').src='imagens/'+d.id+'-photo.png';
  el('foto').alt='Interface do '+nome;
  el('logo').src='imagens/'+d.id+'-icon.png';
- el('credito').href='https://flathub.org/apps/'+d.id;
- el('credito').textContent='Captura do projeto · '+numero(d.total)+' instalações no Flathub';
  }
  el('descricao').textContent=d.detalhe||desc;
  el('licenca').textContent=grupo+' · Licença '+lic;
- el('site').href=site;el('codigo').href=fonte;
+ el('site').href=site;
  const files=d.arquivos||{};
  so.replaceChildren(new Option('Selecione o sistema',''));
  for(const key of Object.keys(files))so.add(new Option(key,key));
@@ -265,9 +203,9 @@ function render(){
  const sorted=[...programas].sort(([a],[b])=>(tipo==='nome'?0:valor(b,tipo)-valor(a,tipo))||a.localeCompare(b,'pt-BR'));
  for(const item of sorted){
  const [nome,grupo,desc,lic]=item,d=detalhes[nome];
- if(cat.value&&cat.value!==grupo||!norm([nome,grupo,desc,lic,d?.detalhe].join(' ')).includes(norm(busca.value.trim())))continue;
+ if(categoria&&categoria!==grupo||!norm([nome,grupo,desc,lic,d?.detalhe].join(' ')).includes(norm(busca.value.trim())))continue;
  const row=document.createElement('div');row.className='row';
- row.innerHTML='<button class="preview"><img loading="lazy" alt=""></button><div class="info"><div class="brand"><img alt=""><div><h3></h3><div class="meta"></div></div></div><p></p></div><div class="links"><span></span><button class="primary">Download ↓</button></div>';
+ row.innerHTML='<button class="preview"><img loading="lazy" alt=""></button><div class="info"><div class="brand"><img alt=""><div><h3></h3><div class="meta"></div></div></div><p></p></div><div class="links"><span></span><button class="primary">Download <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></button></div>';
  if(d?.id){
  row.querySelector('.preview img').src='imagens/'+d.id+'-photo.png';
  row.querySelector('.brand img').src='imagens/'+d.id+'-icon.png';
@@ -286,10 +224,10 @@ function render(){
  });
  lista.append(row)
  }
- el('numero').textContent=lista.children.length+' de '+programas.length;
+ el('numero').textContent=lista.children.length+(lista.children.length===1?' programa':' programas');
  if(!lista.children.length)lista.innerHTML='<p class="vazio">Nenhum programa encontrado. Tente outro termo ou categoria.</p>'
 }
-busca.oninput=cat.onchange=ordem.onchange=render;render();
+busca.oninput=ordem.onchange=render;render();
 const owner=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i)?.[1];
 const project=location.pathname.split('/')[1];
 const repo=repositorio||(owner?owner+'/'+(project&&project!=='index.html'?project:location.hostname):'');
@@ -501,7 +439,7 @@ function draw(s,exit){
  }
  c.globalAlpha=1;
  ground.canvas.style.opacity=1-ease(exit*1.65);
- $('section').style.opacity=1-ease(exit*1.7);
+ $('section').style.opacity=$('#obrigado').style.opacity=1-ease(exit*1.7);
  if(exit>0){
  c.fillStyle='white';c.beginPath();c.arc(420,336,5*ease(exit),0,tau);c.fill()
  }
@@ -519,23 +457,25 @@ const page=$('#destino'), loader=$('#loader'), statusText=$('#estado');
 function landscape(){
  const canvas=$('#dunas');
  if(!canvas)return;
- const w=canvas.width=Math.min(1900,Math.round(innerWidth*1.4)),
- h=canvas.height=Math.min(1600,Math.round(innerHeight*1.4));
- const ctx=canvas.getContext('2d'), img=ctx.createImageData(w,h);
- for(let x=0;x<w;x++){
- const u=x/w;
- const hills=[.65+.052*sin(5*u)+.025*cos(13*u),.71-.066*cos(5*u)+.025*sin(11*u),.79+.085*cos(4*u)+.018*sin(9*u),.93-.087*cos(4*u)];
- for(let y=0;y<h;y++){
- let v=244+7*(Math.random()-.5);
- for(let j=0;j<4;j++){
- const d=y/h-hills[j];
- if(d>0)v=202-54*j-420*d+(Math.random()-.5)*(85+35*j);
+ const w=canvas.width=Math.min(2560,innerWidth*2),h=canvas.height=710;
+ const ctx=canvas.getContext('2d');
+ for(let i=0;i<1350;i++){
+  ctx.fillStyle='rgba(230,236,255,'+rnd(i)*.44+')';
+  ctx.fillRect(w*rnd(i+33),h*rnd(i+10),1.5,1.5)
  }
- const k=(y*w+x)*4;
- img.data[k]=v;img.data[k+1]=v-1;img.data[k+2]=v-5;img.data[k+3]=255
+ for(let layer=0;layer<3;layer++){
+  for(let j=0;j<94;j++){
+   const z=j/94;
+   for(let x=0;x<w;x+=3){
+    const u=x/w,v=Math.abs(u-.5)*2;
+    const peak=.85-.39*v**1.4+.11*sin(u*13+layer*2+z*3)+.035*sin(u*21+z*4);
+    const y=h*(peak+z*.46+layer*.095)+rnd(x+j)*3;
+    const opacity=(1-z)**2*(.12+.69*v)*(.3+.7*rnd(x+j*100));
+    ctx.fillStyle='rgba(220,227,245,'+opacity+')';
+    ctx.fillRect(x,y,2,2)
+   }
+  }
  }
- }
- ctx.putImageData(img,0,0)
 }
 landscape();
 addEventListener('resize',landscape);
@@ -563,7 +503,7 @@ function prepare(){
  }
  for(let i=0;i<fieldMap.length;i++)fieldMap[i]=fieldMap[i]*60000/peak;
 }
-prepare();addEventListener('resize',prepare);
+
 function reveal(t){
  const cut=(t*t*(3-2*t))*61000+360;
  const data=pixels.data;
@@ -618,7 +558,7 @@ function loop(now){
  veil.hidden=false;loader.hidden=true;page.hidden=false;
  if(t===1){
  veil.hidden=true;page.inert=false;
- document.title=$('h1')?.textContent||'Início';return
+ document.title='Horizonte';removeEventListener('resize',prepare);return
  }
  }else if(now-last>=12){
  const exit=clamp((end-.64)/.91);
@@ -633,8 +573,26 @@ function loop(now){
  requestAnimationFrame(loop)
 }
 start=performance.now();
-if(location.hash==='#catalogo'){
- loader.hidden=true;page.hidden=false;page.inert=false;document.title='Horizonte'
-}else loop(start);
+const chave='horizonte:abertura';
+let assistiu=false;
+try{assistiu=localStorage.getItem(chave)==='1'}catch{}
+if(assistiu||location.hash==='#catalogo'){
+ page.hidden=false;page.inert=false
+}else{
+ const mensagens=[
+ 'Obrigado por usar o Horizonte.',
+ 'Valeu por explorar o Horizonte com a gente!',
+ 'Obrigado por apoiar o software livre.',
+ 'Que bom ter você aqui. Obrigado pela visita!',
+ 'Obrigado por escolher o Horizonte para descobrir novos programas.',
+ 'Valeu por fazer parte desta comunidade!'
+ ];
+ $('#obrigado').textContent=mensagens[Math.floor(Math.random()*mensagens.length)];
+ loader.hidden=false;
+ prepare();addEventListener('resize',prepare);
+ start=performance.now();
+ loop(start);
+ try{localStorage.setItem(chave,'1')}catch{}
+}
 })();
 </script></html>
